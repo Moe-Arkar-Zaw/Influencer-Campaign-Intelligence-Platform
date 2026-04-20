@@ -1,0 +1,299 @@
+name: icip_campaign_intelligence
+description: Semantic model for influencer campaign performance analytics in ICIP.
+
+tables:
+  - name: campaign_performance
+    description: Fact table with campaign-level performance metrics.
+    base_table:
+      database: ICIP_DB
+      schema: ANALYTICS
+      table: FACT_CAMPAIGN_PERFORMANCE
+    dimensions:
+      - name: campaign_id
+        expr: campaign_id
+        data_type: TEXT
+        description: Unique identifier of a campaign.
+        synonyms:
+          - campaign id
+          - campaign code
+      - name: influencer_id
+        expr: influencer_id
+        data_type: TEXT
+        description: Unique identifier of an influencer.
+      - name: platform_key
+        expr: platform_key
+        data_type: TEXT
+        description: Normalized platform key used for joins.
+    time_dimensions:
+      - name: campaign_date
+        expr: date_key
+        data_type: DATE
+        description: Date of campaign performance record.
+    facts:
+      - name: impressions
+        expr: impressions
+        data_type: NUMBER
+        description: Total number of impressions.
+      - name: clicks
+        expr: clicks
+        data_type: NUMBER
+        description: Total number of clicks.
+      - name: conversions
+        expr: conversions
+        data_type: NUMBER
+        description: Total number of conversions.
+      - name: spend_usd
+        expr: spend_usd
+        data_type: NUMBER
+        description: Total campaign spend in USD.
+        synonyms:
+          - cost
+          - budget
+      - name: revenue_usd
+        expr: revenue_usd
+        data_type: NUMBER
+        description: Total campaign revenue in USD.
+        synonyms:
+          - income
+          - earnings
+      - name: engagement_rate
+        expr: engagement_rate
+        data_type: NUMBER
+        description: Engagement rate at the campaign row level.
+      - name: sentiment_score
+        expr: sentiment_score
+        data_type: NUMBER
+        description: Sentiment score for the campaign row.
+      - name: roi
+        expr: roi
+        data_type: NUMBER
+        description: Return on investment ratio.
+        synonyms:
+          - return on investment
+      - name: ctr
+        expr: ctr
+        data_type: NUMBER
+        description: Click-through rate.
+      - name: cvr
+        expr: cvr
+        data_type: NUMBER
+        description: Conversion rate.
+    metrics:
+      - name: total_impressions
+        expr: SUM(impressions)
+        description: Total impressions across campaigns.
+      - name: total_clicks
+        expr: SUM(clicks)
+        description: Total clicks across campaigns.
+      - name: total_conversions
+        expr: SUM(conversions)
+        description: Total conversions across campaigns.
+      - name: total_spend_usd
+        expr: SUM(spend_usd)
+        description: Total spend in USD.
+      - name: total_revenue_usd
+        expr: SUM(revenue_usd)
+        description: Total revenue in USD.
+      - name: avg_engagement_rate
+        expr: AVG(engagement_rate)
+        description: Average engagement rate.
+      - name: avg_roi
+        expr: AVG(roi)
+        description: Average return on investment ratio.
+      - name: avg_ctr
+        expr: AVG(ctr)
+        description: Average click-through rate.
+      - name: avg_cvr
+        expr: AVG(cvr)
+        description: Average conversion rate.
+
+  - name: influencer
+    description: Influencer profile and audience segmentation.
+    base_table:
+      database: ICIP_DB
+      schema: ANALYTICS
+      table: DIM_INFLUENCER
+    primary_key: influencer_id
+    dimensions:
+      - name: influencer_id
+        expr: influencer_id
+        data_type: TEXT
+        description: Unique influencer identifier.
+      - name: influencer_name
+        expr: influencer_name
+        data_type: TEXT
+        description: Influencer display name.
+        synonyms:
+          - creator name
+      - name: niche
+        expr: niche
+        data_type: TEXT
+        description: Content niche/category.
+      - name: influencer_tier
+        expr: influencer_tier
+        data_type: TEXT
+        description: Audience size tier (Nano, Micro, Mid, Macro, Mega).
+    facts:
+      - name: followers
+        expr: followers
+        data_type: NUMBER
+        description: Number of followers.
+
+  - name: platform
+    description: Social media platform details.
+    base_table:
+      database: ICIP_DB
+      schema: ANALYTICS
+      table: DIM_PLATFORM
+    primary_key: platform_key
+    dimensions:
+      - name: platform_key
+        expr: platform_key
+        data_type: TEXT
+        description: Platform key for joins.
+      - name: platform_name
+        expr: platform_name
+        data_type: TEXT
+        description: Platform display name.
+      - name: platform_category
+        expr: platform_category
+        data_type: TEXT
+        description: Platform category.
+      - name: parent_company
+        expr: parent_company
+        data_type: TEXT
+        description: Parent company of the platform.
+
+  - name: campaign
+    description: Campaign metadata.
+    base_table:
+      database: ICIP_DB
+      schema: ANALYTICS
+      table: DIM_CAMPAIGN
+    primary_key: campaign_id
+    dimensions:
+      - name: campaign_id
+        expr: campaign_id
+        data_type: TEXT
+        description: Unique campaign identifier.
+      - name: campaign_name
+        expr: campaign_name
+        data_type: TEXT
+        description: Readable campaign label.
+      - name: campaign_start_date
+        expr: start_date
+        data_type: DATE
+        description: Campaign start date.
+      - name: campaign_end_date
+        expr: end_date
+        data_type: DATE
+        description: Campaign end date.
+
+  - name: time
+    description: Calendar attributes for time-based analysis.
+    base_table:
+      database: ICIP_DB
+      schema: ANALYTICS
+      table: DIM_TIME
+    primary_key: date
+    time_dimensions:
+      - name: date
+        expr: date_key
+        data_type: DATE
+        description: Calendar date.
+    dimensions:
+      - name: year
+        expr: year
+        data_type: NUMBER
+        description: Calendar year.
+      - name: quarter
+        expr: quarter
+        data_type: NUMBER
+        description: Quarter number.
+      - name: quarter_label
+        expr: quarter_label
+        data_type: TEXT
+        description: Quarter label, for example Q1 2024.
+      - name: month_num
+        expr: month_num
+        data_type: NUMBER
+        description: Month number.
+      - name: month_name
+        expr: month_name
+        data_type: TEXT
+        description: Month name abbreviation.
+      - name: week_num
+        expr: week_num
+        data_type: NUMBER
+        description: Week number.
+      - name: day_of_week
+        expr: day_of_week
+        data_type: NUMBER
+        description: Day of week number.
+      - name: day_name
+        expr: day_name
+        data_type: TEXT
+        description: Name of day in week.
+      - name: is_weekend
+        expr: is_weekend
+        data_type: BOOLEAN
+        description: True when date is a weekend.
+      - name: quarter_label
+        expr: quarter_label
+        data_type: TEXT
+        description: Quarter label such as Q1 2026.
+
+relationships:
+  - name: perf_to_influencer
+    left_table: campaign_performance
+    right_table: influencer
+    relationship_columns:
+      - left_column: influencer_id
+        right_column: influencer_id
+
+  - name: perf_to_platform
+    left_table: campaign_performance
+    right_table: platform
+    relationship_columns:
+      - left_column: platform_key
+        right_column: platform_key
+
+  - name: perf_to_campaign
+    left_table: campaign_performance
+    right_table: campaign
+    relationship_columns:
+      - left_column: campaign_id
+        right_column: campaign_id
+
+  - name: perf_to_time
+    left_table: campaign_performance
+    right_table: time
+    relationship_columns:
+      - left_column: campaign_date
+        right_column: date
+
+verified_queries:
+  - name: top_influencers_by_revenue
+    question: Which influencers generated the highest total revenue?
+    sql: |
+      SELECT
+        i.influencer_name,
+        SUM(f.revenue_usd) AS total_revenue_usd
+      FROM ICIP_DB.ANALYTICS.FACT_CAMPAIGN_PERFORMANCE f
+      JOIN ICIP_DB.ANALYTICS.DIM_INFLUENCER i
+        ON f.influencer_id = i.influencer_id
+      GROUP BY 1
+      ORDER BY 2 DESC
+      LIMIT 10;
+
+  - name: platform_roi_comparison
+    question: Compare average ROI by platform.
+    sql: |
+      SELECT
+        p.platform_name,
+        AVG(f.roi) AS avg_roi
+      FROM ICIP_DB.ANALYTICS.FACT_CAMPAIGN_PERFORMANCE f
+      JOIN ICIP_DB.ANALYTICS.DIM_PLATFORM p
+        ON f.platform_key = p.platform_key
+      GROUP BY 1
+      ORDER BY 2 DESC;
