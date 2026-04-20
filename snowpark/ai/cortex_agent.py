@@ -22,7 +22,7 @@ class AgentResponse:
 
 
 class CortexAgent:
-    SEMANTIC_MODEL = "@ICIP_DB.RAW.CAMPAIGN_STAGE/semantic_model.yaml"
+    SEMANTIC_MODEL = "@ICIP_DB.RAW.CAMPAIGN_STAGE/ICIP_.yaml"
 
     def __init__(self):
         self.session = get_session(warehouse=os.environ["SNOWFLAKE_CORTEX_WH"])
