@@ -1,0 +1,2 @@
+-- DEPRECATED FILE (typo in filename kept only for backward compatibility)
+-- Use: snowflake/models/dim_campaign.sql

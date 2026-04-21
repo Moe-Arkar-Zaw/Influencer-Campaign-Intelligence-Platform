@@ -1,6 +1,7 @@
 .env
 .env.*
 !.env.example
+.envrc
 
 # Python
 __pycache__/
@@ -34,6 +35,7 @@ htmlcov/
 # Logs and runtime files
 *.log
 logs/
+*.pid
 
 # Editors / IDE
 .vscode/
@@ -51,6 +53,14 @@ Thumbs.db
 # Local data outputs (keep seeds and source SQL/Python tracked)
 data/raw/pdf_reports/
 data/raw/*.pdf
+data/raw/influencer_campaigns.csv
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+
+# Local Snowflake tooling files
+.snowsql/
+connections.toml
 
 # Snowflake local config / credentials
 *.pem

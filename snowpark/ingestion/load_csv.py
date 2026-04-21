@@ -1,5 +1,11 @@
 import os
+import sys
 from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 from snowpark.utils.session import get_session
 
 def load_campaigns_csv(local_path: str) -> int:
@@ -60,4 +66,5 @@ def load_campaigns_csv(local_path: str) -> int:
 
 
 if __name__ == "__main__":
-    load_campaigns_csv("data/raw/influencer_campaigns.csv")
+    csv_path = PROJECT_ROOT / "data" / "raw" / "influencer_campaigns.csv"
+    load_campaigns_csv(str(csv_path))

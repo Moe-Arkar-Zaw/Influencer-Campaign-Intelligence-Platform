@@ -3,7 +3,13 @@ Orchestrates the full RAW → STAGING → ANALYTICS → GOLD pipeline.
 Run this after every new data load.
 """
 import os
+import sys
 from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 from snowpark.utils.session import get_session
 
 SQL_DIR = Path(__file__).parent.parent.parent / "snowflake"
@@ -30,7 +36,7 @@ def run_pipeline() -> None:
         ("DIM tables", SQL_DIR / "models"   / "dim_platform.sql"),
         ("DIM tables", SQL_DIR / "models"   / "dim_campaign.sql"),
         ("DIM tables", SQL_DIR / "models"   / "dim_time.sql"),
-        ("FACT table", SQL_DIR / "models"   / "fact_compaign_performance.sql"),
+        ("FACT table", SQL_DIR / "models"   / "fact_campaign_performance.sql"),
         ("GOLD views", SQL_DIR / "gold"     / "vw_top_influencer.sql"),
         ("GOLD views", SQL_DIR / "gold"     / "vw_platform_comparison.sql"),
         ("GOLD views", SQL_DIR / "gold"     / "vw_monthly_trends.sql"),
